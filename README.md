@@ -1,5 +1,7 @@
 # Rock Paper Scissors - Machine Learning Project
 
+Download the executable to play here 
+
 A machine learning-powered Rock Paper Scissors game with an AI player that learns opponent patterns to predict and counter moves.
 
 ## Project Overview
