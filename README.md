@@ -1,6 +1,6 @@
 # Rock Paper Scissors - Machine Learning Project
 
-Download the executable to play here - https://github.com/nathanaelmbale/rock_paper_scissors_machine_learning/blob/human/dist/RockPaperScissors.exe
+Download the executable to play here: https://github.com/nathanaelmbale/rock_paper_scissors_machine_learning/blob/human/dist/RockPaperScissors.exe
 
 A machine learning-powered Rock Paper Scissors game with an AI player that learns opponent patterns to predict and counter moves.
 
