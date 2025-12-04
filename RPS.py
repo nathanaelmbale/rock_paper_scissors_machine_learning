@@ -71,20 +71,26 @@ def player(prev_play, opponent_history=[]):
     
     # Strategy 4: Counter-strategy (detect if opponent is countering us)
     def predict_counter(my_history):
-        if len(my_history) < 3 or len(opponent_history) < 3:
+        try:
+            if len(my_history) < 3 or len(opponent_history) < 3:
+                return None
+            
+            # Check if opponent is playing what beats our previous move
+            counter_count = 0
+            check_range = min(10, len(my_history), len(opponent_history))
+            
+            for i in range(1, check_range):
+                if i < len(opponent_history) and (i + 1) <= len(my_history):
+                    if opponent_history[-i] == ideal_response[my_history[-i-1]]:
+                        counter_count += 1
+            
+            if counter_count >= 6:
+                # Opponent is countering us, so counter their counter
+                predicted_opponent = ideal_response[my_history[-1]]
+                return ideal_response[predicted_opponent]
             return None
-        
-        # Check if opponent is playing what beats our previous move
-        counter_count = 0
-        for i in range(1, min(10, len(my_history))):
-            if opponent_history[-i] == ideal_response[my_history[-i-1]]:
-                counter_count += 1
-        
-        if counter_count >= 6:
-            # Opponent is countering us, so counter their counter
-            predicted_opponent = ideal_response[my_history[-1]]
-            return ideal_response[predicted_opponent]
-        return None
+        except (IndexError, KeyError):
+            return None
     
     # Strategy 5: Multi-level pattern matching (try different pattern lengths)
     def predict_multi_pattern():
@@ -113,20 +119,24 @@ def player(prev_play, opponent_history=[]):
     # Try strategies in order of sophistication
     guess = None
     
-    # First, try cycle detection
-    guess = predict_cycle()
-    
-    # Then try multi-pattern matching
-    if not guess:
-        guess = predict_multi_pattern()
-    
-    # Try counter-strategy detection
-    if not guess and len(player.my_history) >= 3:
-        guess = predict_counter(player.my_history)
-    
-    # Fall back to frequency analysis
-    if not guess:
-        guess = predict_frequency()
+    try:
+        # First, try cycle detection
+        guess = predict_cycle()
+        
+        # Then try multi-pattern matching
+        if not guess:
+            guess = predict_multi_pattern()
+        
+        # Try counter-strategy detection
+        if not guess and len(player.my_history) >= 3:
+            guess = predict_counter(player.my_history)
+        
+        # Fall back to frequency analysis
+        if not guess:
+            guess = predict_frequency()
+    except Exception:
+        # If any strategy fails, continue to fallback
+        pass
     
     # Default fallback
     if not guess:
